@@ -75,6 +75,9 @@ const TeamCard: React.FC<{i: number}> = ({i}) => {
   const f = useCurrentFrame();
   const t = TEAMS[i];
   const enter = pop(f, 0, 7);
+  // 拍ごとに小さく弾む（四つ打ちのキックに合わせる）
+  const ph = (f % (BAR / 4)) / (BAR / 4);
+  const pulse = 0.022 * Math.pow(1 - ph, 3);
   return (
     <AbsoluteFill>
       <Photo src={'stage/' + t.img} dur={BAR} from={1.5} to={1.58} blur={26} dim={0.5} />
@@ -85,7 +88,7 @@ const TeamCard: React.FC<{i: number}> = ({i}) => {
         </div>
         <div style={{height: 34}} />
         <div style={{
-          opacity: enter, transform: `scale(${1.08 - 0.08 * enter})`,
+          opacity: enter, transform: `scale(${1.08 - 0.08 * enter + pulse})`,
           border: `2px solid ${GOLD}`, padding: 10, background: 'rgba(42,26,15,0.55)', boxShadow: '0 18px 50px rgba(0,0,0,0.55)',
         }}>
           <div style={{overflow: 'hidden', width: 960, height: t.h}}>

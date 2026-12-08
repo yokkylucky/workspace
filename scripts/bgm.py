@@ -28,6 +28,8 @@ MOODS = {
         prog=[1, 5, 6, 4], lead=9, lead2=45, arp=0, pad=48, bass=33, bells=True, swing=0.0),
     "stage_festive": dict(desc="ステージ向けの明るいクリスマス（ドラム＋ピアノ＋ピチカート＋鈴・テンポ速め）", bpm=126, key=62,
         prog=[1, 5, 6, 4], lead=0, lead2=9, arp=45, pad=48, bass=33, bells=True, swing=0.0, beat=True),
+    "stage_pop": dict(desc="ダンス・音楽ステージ向けのポップ（四つ打ち＋クラップ＋シンセ＋鉄琴・テンポ速め）", bpm=126, key=65,
+        prog=[1, 5, 6, 4], lead=80, lead2=9, arp=45, pad=50, bass=38, bells=True, swing=0.0, beat="four", pump=True),
     "calm_warm": dict(desc="落ち着いた温かい雰囲気（ピアノ＋パッド）", bpm=66, key=63,
         prog=[1, 4, 6, 5], lead=0, lead2=11, arp=0, pad=89, bass=32, bells=False, swing=0.0),
 }
@@ -98,7 +100,11 @@ def compose(duration, mood, accents, seed, key=None, tail=2.2):
         for n in ct:
             pad.note(t0, beats_per_bar if not last else beats_per_bar + tail / spb, n, 46 + 10 * lv)
         # ベース
-        if lv >= 1 or last:
+        if p.get("pump") and not last:
+            for k in range(8):
+                n = ct[0] - 24 + (12 if k % 2 else 0)
+                bass.note(t0 + k * 0.5, 0.42, n, (70 if k % 2 == 0 else 58) + 6 * lv)
+        elif lv >= 1 or last:
             bass.note(t0, 2 if not last else beats_per_bar + 2, ct[0] - 24, 62 + 6 * lv)
             if not last: bass.note(t0 + 2, 2, (ct[2] - 24) if rnd.random() < 0.5 else ct[0] - 24, 54 + 6 * lv)
         # 分散和音（8分音符）
@@ -138,7 +144,19 @@ def compose(duration, mood, accents, seed, key=None, tail=2.2):
             for i, n in enumerate([ct[0], ct[1], ct[2], ct[0] + 12, ct[2], ct[1] + 12, ct[0] + 12, ct[2] + 12]):
                 lead.note(t0 + i * 0.5, 1.2, n + 12, 64 + (i % 2) * 6)
         # リズム（beat=True）：キック・クラップ・ハイハット。盛り上がりに合わせて増やす
-        if p.get("beat"):
+        if p.get("beat") == "four":
+            for k in range(4):
+                drums.note(t0 + k, 0.5, 36, (84 if lv == 0 else 96) + 4 * lv)               # キック（毎拍）
+                drums.note(t0 + k + 0.5, 0.3, 46, 40 + 10 * lv)                            # 裏拍オープンハイハット
+            for k in range(16 if lv >= 1 else 8):
+                step = 0.25 if lv >= 1 else 0.5
+                drums.note(t0 + k * step, 0.15, 42, 30 + 6 * lv + (10 if k % 2 == 0 else 0))  # クローズハイハット
+            if lv >= 1:
+                drums.note(t0 + 1, 0.5, 39, 82 + 6 * lv); drums.note(t0 + 3, 0.5, 39, 86 + 6 * lv)  # クラップ
+                drums.note(t0 + 1, 0.5, 38, 54); drums.note(t0 + 3, 0.5, 38, 58)
+            if lv >= 2:
+                for k in range(16): drums.note(t0 + k * 0.25, 0.2, 54, 36 + (10 if k % 4 == 2 else 0))
+        elif p.get("beat"):
             for k in range(8):
                 t = t0 + k * 0.5
                 drums.note(t, 0.25, 42, (40 if k % 2 else 52) + 8 * lv + rnd.randint(-3, 3))   # ハイハット
