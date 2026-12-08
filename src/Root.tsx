@@ -2,6 +2,7 @@ import {Composition} from 'remotion';
 import {Demo} from './Demo';
 import {LalaMarche} from './lalamarche/LalaMarche';
 import timeline from './lalamarche/timeline.json';
+import {StageBooth, STAGE_TOTAL} from './lalamarche/StageBooth';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -10,5 +11,6 @@ export const RemotionRoot: React.FC = () => (
       durationInFrames={timeline.total} fps={30} width={1080} height={1920} />
     <Composition id="LalaMarcheSilent" component={LalaMarche} defaultProps={{narration: false}}
       durationInFrames={timeline.total} fps={30} width={1080} height={1920} />
+    <Composition id="StageBooth" component={StageBooth} durationInFrames={STAGE_TOTAL} fps={30} width={1080} height={1920} />
   </>
 );

@@ -26,6 +26,8 @@ MOODS = {
         prog=[1, 5, 6, 4, 1, 5, 4, 5], lead=0, lead2=46, arp=46, pad=48, bass=42, bells=False, swing=0.0),
     "bright_pop": dict(desc="明るく弾む告知向け（ピチカート＋グロッケン＋ピアノ）", bpm=112, key=60,
         prog=[1, 5, 6, 4], lead=9, lead2=45, arp=0, pad=48, bass=33, bells=True, swing=0.0),
+    "stage_festive": dict(desc="ステージ向けの明るいクリスマス（ドラム＋ピアノ＋ピチカート＋鈴・テンポ速め）", bpm=126, key=62,
+        prog=[1, 5, 6, 4], lead=0, lead2=9, arp=45, pad=48, bass=33, bells=True, swing=0.0, beat=True),
     "calm_warm": dict(desc="落ち着いた温かい雰囲気（ピアノ＋パッド）", bpm=66, key=63,
         prog=[1, 4, 6, 5], lead=0, lead2=11, arp=0, pad=89, bass=32, bells=False, swing=0.0),
 }
@@ -107,6 +109,8 @@ def compose(duration, mood, accents, seed, key=None, tail=2.2):
                 arp.note(t0 + i * step, step * 1.6, pat[i % len(pat)], (52 if i % 2 else 64) + 6 * lv)
         # メロディ
         if last:
+            if p.get("beat"):
+                drums.note(t0, 3, 49, 80); drums.note(t0, 0.5, 36, 96)
             lead.note(t0, beats_per_bar + tail / spb, scale_note(key, 1, 1), 84)
             lead2.note(t0 + 0.5, beats_per_bar, scale_note(key, 3, 1), 50)
             lead2.note(t0 + 1.0, beats_per_bar, scale_note(key, 5, 1), 46)
@@ -133,6 +137,18 @@ def compose(duration, mood, accents, seed, key=None, tail=2.2):
         if b == 0:
             for i, n in enumerate([ct[0], ct[1], ct[2], ct[0] + 12, ct[2], ct[1] + 12, ct[0] + 12, ct[2] + 12]):
                 lead.note(t0 + i * 0.5, 1.2, n + 12, 64 + (i % 2) * 6)
+        # リズム（beat=True）：キック・クラップ・ハイハット。盛り上がりに合わせて増やす
+        if p.get("beat"):
+            for k in range(8):
+                t = t0 + k * 0.5
+                drums.note(t, 0.25, 42, (40 if k % 2 else 52) + 8 * lv + rnd.randint(-3, 3))   # ハイハット
+            drums.note(t0, 0.5, 36, 88 + 6 * lv)                                              # キック
+            drums.note(t0 + 2, 0.5, 36, 80 + 6 * lv)
+            if lv >= 1:
+                drums.note(t0 + 1, 0.5, 39, 66 + 8 * lv); drums.note(t0 + 3, 0.5, 39, 70 + 8 * lv)  # クラップ
+                drums.note(t0 + 3.5, 0.25, 36, 62 + 6 * lv)
+            if lv >= 2:
+                for k in range(16): drums.note(t0 + k * 0.25, 0.2, 54, 34 + (8 if k % 4 == 0 else 0))  # タンバリン
         # 鈴（フルの時だけ・控えめ）
         if p["bells"] and lv >= 2:
             for k in range(8):

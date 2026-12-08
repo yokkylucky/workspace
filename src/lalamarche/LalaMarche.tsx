@@ -6,18 +6,18 @@ import {
 import timeline from './timeline.json';
 
 // ===== デザイントークン（1枚目のポスターの色味に合わせる） =====
-const GOLD = '#d8b778';
-const GOLD_LIGHT = '#f4e4bd';
-const GOLD_DEEP = '#a9803f';
-const CREAM = '#fbf5e8';
-const BROWN = '#2a1a0f';
-const SERIF_EN = '"Cinzel", serif';
-const ITALIC_EN = '"Cormorant Garamond", serif';
-const MINCHO = '"Shippori Mincho B1", serif';
+export const GOLD = '#d8b778';
+export const GOLD_LIGHT = '#f4e4bd';
+export const GOLD_DEEP = '#a9803f';
+export const CREAM = '#fbf5e8';
+export const BROWN = '#2a1a0f';
+export const SERIF_EN = '"Cinzel", serif';
+export const ITALIC_EN = '"Cormorant Garamond", serif';
+export const MINCHO = '"Shippori Mincho B1", serif';
 const FPS = timeline.fps;
 const sec = (s: number) => Math.round(s * FPS);
 const L = Object.fromEntries(timeline.lines.map((l) => [l.id, l])) as Record<string, (typeof timeline.lines)[number]>;
-const ease = Easing.bezier(0.22, 1, 0.36, 1);
+export const ease = Easing.bezier(0.22, 1, 0.36, 1);
 
 // ===== フォント読み込み =====
 const FONTS: [string, string, string, string][] = [
@@ -26,7 +26,7 @@ const FONTS: [string, string, string, string][] = [
   ['Shippori Mincho B1', 'Shippori_Mincho_B1_wght_500.ttf', '500', 'normal'],
   ['Shippori Mincho B1', 'Shippori_Mincho_B1_wght_700.ttf', '700', 'normal'],
 ];
-const useFonts = () => {
+export const useFonts = () => {
   const [handle] = useState(() => delayRender('fonts'));
   useEffect(() => {
     Promise.all(FONTS.map(([fam, file, weight, style]) => {
@@ -41,14 +41,14 @@ const useFonts = () => {
 const fadeInOut = (f: number, dur: number, fin = 12, fout = 12) =>
   interpolate(f, [0, fin, dur - fout, dur], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
-const goldText: React.CSSProperties = {
+export const goldText: React.CSSProperties = {
   backgroundImage: `linear-gradient(180deg, ${GOLD_LIGHT} 0%, ${GOLD} 45%, ${GOLD_DEEP} 100%)`,
   WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
   filter: 'drop-shadow(0 2px 6px rgba(20,10,0,0.55))',
 };
 
 // 写真（ゆっくりズーム＋パン）
-const Photo: React.FC<{src: string; dur: number; from?: number; to?: number; panY?: number; offsetY?: number; blur?: number; dim?: number}> = ({src, dur, from = 1.0, to = 1.1, panY = 0, offsetY = 0, blur = 0, dim = 0}) => {
+export const Photo: React.FC<{src: string; dur: number; from?: number; to?: number; panY?: number; offsetY?: number; blur?: number; dim?: number}> = ({src, dur, from = 1.0, to = 1.1, panY = 0, offsetY = 0, blur = 0, dim = 0}) => {
   const f = useCurrentFrame();
   const t = interpolate(f, [0, dur], [0, 1], {extrapolateRight: 'clamp'});
   const s = from + (to - from) * t;
@@ -64,7 +64,7 @@ const Photo: React.FC<{src: string; dur: number; from?: number; to?: number; pan
 };
 
 // 雪（決定的な乱数で毎フレーム同じ位置）
-const Snow: React.FC<{count?: number; opacity?: number}> = ({count = 70, opacity = 0.85}) => {
+export const Snow: React.FC<{count?: number; opacity?: number}> = ({count = 70, opacity = 0.85}) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
@@ -85,7 +85,7 @@ const Snow: React.FC<{count?: number; opacity?: number}> = ({count = 70, opacity
 };
 
 // ぼけた金色の光の粒
-const Bokeh: React.FC<{count?: number}> = ({count = 16}) => {
+export const Bokeh: React.FC<{count?: number}> = ({count = 16}) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{pointerEvents: 'none', mixBlendMode: 'screen'}}>
@@ -104,7 +104,7 @@ const Bokeh: React.FC<{count?: number}> = ({count = 16}) => {
 };
 
 // 上部のガーランド（緑の葉と電球が瞬く）
-const Garland: React.FC<{y?: number; sag?: number; delay?: number}> = ({y = 70, sag = 150, delay = 0}) => {
+export const Garland: React.FC<{y?: number; sag?: number; delay?: number}> = ({y = 70, sag = 150, delay = 0}) => {
   const f = useCurrentFrame() - delay;
   const reveal = interpolate(f, [0, 24], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
   const pt = (t: number) => ({x: -40 + t * 1160, y: y + sag * 4 * t * (1 - t)});
@@ -133,7 +133,7 @@ const Garland: React.FC<{y?: number; sag?: number; delay?: number}> = ({y = 70, 
 };
 
 // ポスターと同じ細い金の二重枠
-const GoldFrame: React.FC<{opacity?: number}> = ({opacity = 1}) => (
+export const GoldFrame: React.FC<{opacity?: number}> = ({opacity = 1}) => (
   <AbsoluteFill style={{pointerEvents: 'none', opacity}}>
     <div style={{position: 'absolute', inset: 34, border: `1.5px solid ${GOLD}`, opacity: 0.75}} />
     <div style={{position: 'absolute', inset: 44, border: `1px solid ${GOLD}`, opacity: 0.4}} />
@@ -141,7 +141,7 @@ const GoldFrame: React.FC<{opacity?: number}> = ({opacity = 1}) => (
 );
 
 // ── ✻ ── の飾り罫
-const Divider: React.FC<{width?: number; progress?: number}> = ({width = 520, progress = 1}) => (
+export const Divider: React.FC<{width?: number; progress?: number}> = ({width = 520, progress = 1}) => (
   <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18, opacity: progress}}>
     <div style={{height: 1.5, width: (width / 2 - 30) * progress, background: `linear-gradient(90deg, transparent, ${GOLD})`}} />
     <SnowflakeIcon size={30} />
@@ -149,7 +149,7 @@ const Divider: React.FC<{width?: number; progress?: number}> = ({width = 520, pr
   </div>
 );
 
-const SnowflakeIcon: React.FC<{size?: number; color?: string}> = ({size = 30, color = GOLD}) => (
+export const SnowflakeIcon: React.FC<{size?: number; color?: string}> = ({size = 30, color = GOLD}) => (
   <svg width={size} height={size} viewBox="-50 -50 100 100">
     {[0, 60, 120].map((a) => (
       <g key={a} transform={`rotate(${a})`} stroke={color} strokeWidth={5} strokeLinecap="round">
@@ -161,7 +161,7 @@ const SnowflakeIcon: React.FC<{size?: number; color?: string}> = ({size = 30, co
 );
 
 // 1文字ずつふわっと現れるテキスト
-const RevealText: React.FC<{text: string; delay?: number; stagger?: number; style?: React.CSSProperties; gold?: boolean}> = ({text, delay = 0, stagger = 2, style, gold}) => {
+export const RevealText: React.FC<{text: string; delay?: number; stagger?: number; style?: React.CSSProperties; gold?: boolean}> = ({text, delay = 0, stagger = 2, style, gold}) => {
   const f = useCurrentFrame() - delay;
   return (
     <div style={{...style}}>
@@ -176,14 +176,14 @@ const RevealText: React.FC<{text: string; delay?: number; stagger?: number; styl
   );
 };
 
-const FadeUp: React.FC<{delay?: number; children: React.ReactNode; style?: React.CSSProperties}> = ({delay = 0, children, style}) => {
+export const FadeUp: React.FC<{delay?: number; children: React.ReactNode; style?: React.CSSProperties}> = ({delay = 0, children, style}) => {
   const f = useCurrentFrame() - delay;
   const t = interpolate(f, [0, 20], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
   return <div style={{opacity: t, transform: `translateY(${(1 - t) * 24}px)`, ...style}}>{children}</div>;
 };
 
-const textShadow = '0 2px 18px rgba(20,10,2,0.85), 0 1px 3px rgba(20,10,2,0.9)';
-const jpBody: React.CSSProperties = {fontFamily: MINCHO, fontWeight: 500, color: CREAM, textShadow, textAlign: 'center'};
+export const textShadow = '0 2px 18px rgba(20,10,2,0.85), 0 1px 3px rgba(20,10,2,0.9)';
+export const jpBody: React.CSSProperties = {fontFamily: MINCHO, fontWeight: 500, color: CREAM, textShadow, textAlign: 'center'};
 
 // ===== シーン =====
 // シーン切り替えは0.6秒のクロスフェード
@@ -398,7 +398,7 @@ const S6: React.FC<{dur: number}> = ({dur}) => (
 );
 
 // 7. エンドカード：Instagramをフォローしてお待ちください
-const InstaIcon: React.FC<{size?: number}> = ({size = 64}) => (
+export const InstaIcon: React.FC<{size?: number}> = ({size = 64}) => (
   <svg width={size} height={size} viewBox="0 0 64 64" fill="none" stroke={GOLD_LIGHT} strokeWidth={4}>
     <rect x={6} y={6} width={52} height={52} rx={15} /><circle cx={32} cy={32} r={12} /><circle cx={47} cy={17} r={2.5} fill={GOLD_LIGHT} stroke="none" />
   </svg>
