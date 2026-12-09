@@ -99,6 +99,8 @@ const TeamCard: React.FC<{i: number}> = ({i}) => {
           </div>
         </div>
         <div style={{height: 44}} />
+        <div style={{opacity: pop(f, 3, 7), transform: `translateY(${(1 - pop(f, 3, 7)) * 20}px)`, fontFamily: SERIF_EN, fontSize: 96, lineHeight: 1, ...goldText}}>{t.time}</div>
+        <div style={{height: 26}} />
         {t.sub && <div style={{opacity: pop(f, 5, 7), ...jpBody, fontSize: 32, letterSpacing: '0.06em', marginBottom: 8}}>{t.sub}</div>}
         <div style={{opacity: pop(f, 5, 7), transform: `translateY(${(1 - pop(f, 5, 7)) * 18}px)`, ...jpBody, fontWeight: 700, fontSize: 80, letterSpacing: '0.05em', lineHeight: 1.2}}>{t.name}</div>
         <div style={{height: 22}} />
