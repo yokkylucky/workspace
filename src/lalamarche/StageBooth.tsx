@@ -37,58 +37,81 @@ const BeatFlash: React.FC = () => {
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 40%, rgba(255,226,160,1), rgba(255,200,120,0.4) 60%, transparent)', opacity: o, mixBlendMode: 'screen'}} />;
 };
 
-// 冒頭：0フレーム目から文字を出す。背景は出演チームの写真を半小節ごとに切り替え
+// 冒頭：0フレーム目から「出演チーム」→ 1小節目の頭で「ご紹介します！」がドン
 const Intro: React.FC = () => {
   const f = useCurrentFrame();
-  const shots = ['t06.jpg', 't12.jpg', 't03.jpg', 't09.jpg'];
+  const shots = ['t06.jpg', 't12.jpg', 't04.jpg', 't09.jpg'];
   const half = Math.round(BAR / 2);
+  const hit = pop(f, BAR, 5);                       // 1.9秒で「ご紹介します！」
+  const slam = f >= BAR ? 1 + 0.35 * Math.pow(1 - Math.min(1, (f - BAR) / 6), 2) : 0;
+  const shake = f >= BAR && f < BAR + 6 ? Math.sin(f * 3.1) * (BAR + 6 - f) * 2.2 : 0;
   return (
-    <AbsoluteFill>
-      {shots.map((s, i) => (
-        <Sequence key={s} from={i * half} durationInFrames={i === 3 ? INTRO - 3 * half : half}>
-          <Photo src={'stage/' + s} dur={half} from={1.35} to={1.42} blur={3} dim={0.58} />
+    <AbsoluteFill style={{transform: `translate(${shake}px, ${shake * 0.6}px)`}}>
+      {shots.map((sh, i) => (
+        <Sequence key={sh} from={i * half} durationInFrames={i === 3 ? INTRO - 3 * half : half}>
+          <Photo src={'stage/' + sh} dur={half} from={1.35} to={1.42} blur={4} dim={0.68} />
           <BeatFlash />
         </Sequence>
       ))}
       <Garland y={40} sag={170} />
-      <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', top: -60}}>
+      <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', top: -40}}>
         <div style={{fontFamily: SERIF_EN, fontSize: 36, letterSpacing: '0.4em', marginRight: '-0.4em', color: GOLD_LIGHT, textShadow}}>LALA MARCHE STAGE</div>
-        <div style={{height: 34}} />
-        <div style={{...jpBody, fontWeight: 700, fontSize: 76, letterSpacing: '0.08em'}}>ステージ出演チーム</div>
-        <div style={{transform: `scale(${1 + 0.04 * Math.sin((f / BAR) * Math.PI * 2)})`}}>
-          <div style={{fontFamily: MINCHO, fontWeight: 700, fontSize: 176, letterSpacing: '0.02em', ...goldText}}>大集合!</div>
-        </div>
         <div style={{height: 30}} />
+        <div style={{...jpBody, fontWeight: 700, fontSize: 96, letterSpacing: '0.1em', transform: `scale(${1 + 0.03 * Math.sin(f / 4)})`}}>出演チーム</div>
+        <div style={{height: 10}} />
+        <div style={{height: 200, display: 'flex', alignItems: 'center'}}>
+          {f >= BAR && <div style={{opacity: hit, transform: `scale(${slam}) rotate(${-4 * (1 - hit)}deg)`}}>
+            <div style={{fontFamily: MINCHO, fontWeight: 700, fontSize: 150, letterSpacing: '0.02em', ...goldText}}>ご紹介します!</div>
+          </div>}
+        </div>
+        <div style={{height: 24}} />
         <div style={{
           fontFamily: MINCHO, fontWeight: 700, fontSize: 40, letterSpacing: '0.1em', color: BROWN,
           padding: '14px 44px 14px 50px', borderRadius: 999, background: `linear-gradient(180deg, ${GOLD_LIGHT}, ${GOLD})`,
           boxShadow: '0 6px 24px rgba(0,0,0,0.35)',
         }}>12.13 SUN ・ 11:00 START ・ 入場無料</div>
       </AbsoluteFill>
+      {f >= BAR && <Sequence from={BAR}><BigFlash /></Sequence>}
       <GoldFrame />
     </AbsoluteFill>
   );
 };
 
+// 「ーン！」の瞬間の強い光
+const BigFlash: React.FC = () => {
+  const f = useCurrentFrame();
+  const o = interpolate(f, [0, 1, 9], [0.85, 0.55, 0], {extrapolateRight: 'clamp'});
+  return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, #fff6dc, rgba(255,214,140,0.6) 45%, transparent 75%)', opacity: o, mixBlendMode: 'screen'}} />;
+};
+
+// 4チームごとのブロックで色味を変えて、飽きない流れにする（金 → クリスマスレッド → グリーン）
+const BLOCK_TINT = ['255,190,90', '225,45,60', '30,170,100'];
+const ENTER_FROM = [[-1, 0], [1, 0], [0, 1], [0, -1]];
+
 // 1チーム = 1小節。全チーム同じ長さ・同じ扱い
 const TeamCard: React.FC<{i: number}> = ({i}) => {
   const f = useCurrentFrame();
   const t = TEAMS[i];
-  const enter = pop(f, 0, 7);
+  const enter = pop(f, 0, 6);
+  const dir = ENTER_FROM[i % 4];
+  const fly = Math.pow(1 - enter, 2);
+  const shake = f < 7 ? Math.sin(f * 2.7) * (7 - f) * 2.6 : 0;
+  const block = Math.floor(i / 4);
   // 拍ごとに小さく弾む（四つ打ちのキックに合わせる）
   const ph = (f % (BAR / 4)) / (BAR / 4);
   const pulse = 0.022 * Math.pow(1 - ph, 3);
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{transform: `translate(${shake}px, ${shake * 0.7}px)`}}>
       <Photo src={'stage/' + t.img} dur={BAR} from={1.5} to={1.58} blur={26} dim={0.5} />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(30,16,6,0.15), rgba(30,16,6,0.7) 80%)'}} />
+      <AbsoluteFill style={{background: `radial-gradient(ellipse 75% 45% at 50% 42%, rgba(${BLOCK_TINT[block]},0.62), rgba(${BLOCK_TINT[block]},0.22) 55%, transparent 80%)`, mixBlendMode: 'screen'}} />
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', paddingTop: 250, paddingBottom: 380}}>
         <div style={{fontFamily: SERIF_EN, fontSize: 30, letterSpacing: '0.34em', marginRight: '-0.34em', color: GOLD_LIGHT, textShadow, opacity: pop(f, 1, 6)}}>
           {`STAGE  ${String(i + 1).padStart(2, '0')} / ${TEAMS.length}`}
         </div>
         <div style={{height: 34}} />
         <div style={{
-          opacity: enter, transform: `scale(${1.08 - 0.08 * enter + pulse})`,
+          opacity: Math.min(1, enter * 1.6), transform: `translate(${dir[0] * 700 * fly}px, ${dir[1] * 700 * fly}px) scale(${1.25 - 0.25 * enter + pulse}) rotate(${(i % 2 ? 1 : -1) * 6 * fly}deg)`,
           border: `2px solid ${GOLD}`, padding: 10, background: 'rgba(42,26,15,0.55)', boxShadow: '0 18px 50px rgba(0,0,0,0.55)',
         }}>
           <div style={{overflow: 'hidden', width: 960, height: t.h}}>
@@ -107,7 +130,7 @@ const TeamCard: React.FC<{i: number}> = ({i}) => {
         <div style={{opacity: pop(f, 7, 7), fontFamily: MINCHO, fontWeight: 700, fontSize: 34, letterSpacing: '0.2em', color: CREAM, border: `1.5px solid ${GOLD}`, padding: '8px 26px 8px 32px', background: 'rgba(42,26,15,0.55)'}}>{t.genre}</div>
       </AbsoluteFill>
       <GoldFrame />
-      <BeatFlash />
+      <BigFlash />
     </AbsoluteFill>
   );
 };
@@ -117,10 +140,10 @@ const Lineup: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{background: BROWN}}>
-      <AbsoluteFill style={{opacity: pop(f, 0, 8), transform: `scale(${1 + 0.05 * (f / (2 * BAR))})`}}>
+      <AbsoluteFill style={{opacity: pop(f, 0, 4), transform: `scale(${1 + 0.4 * Math.pow(1 - pop(f, 0, 7), 2) + 0.05 * (f / (2 * BAR))}) translate(${f < 8 ? Math.sin(f * 2.9) * (8 - f) * 3 : 0}px, 0)`}}>
         <Img src={staticFile('lalamarche/stage/lineup.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       </AbsoluteFill>
-      <BeatFlash />
+      <BigFlash />
     </AbsoluteFill>
   );
 };
