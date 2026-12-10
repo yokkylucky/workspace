@@ -26,6 +26,8 @@
    - 曲調の一覧は `scripts/bgm.py --list`。結婚式場・上品な案件は `christmas_elegant`（冬）または `wedding_romantic`。告知・明るい案件は `bright_pop`。落ち着いた案件は `calm_warm`
    - 「曲を変えて」と言われたら `--seed` の数字を変える
    - 外部のAI作曲モデル（MusicGen 等）は商用不可のライセンスが多いので使わない
+   - **ElevenLabs Music（Starter契約済み・商用可）**も使える：`--source elevenlabs --mood <ひな形>` または `--prompt "英語で曲調"`。ひな形は `scripts/elevenlabs_music.py` の PRESETS（stage_pop / christmas_elegant / wedding_romantic / gourmet_cafe / craft_workshop）。クレジットを使うので、まず無料のプログラム作曲で構成を固め、仕上げに使う。同じ注文は保存済みの曲を使い回す（out/el/cache）。ユーザーが別の曲を望んだら `--seed` を変える
+   - ElevenLabs の曲はシーンの切り替えとは同期しない（プログラム作曲は同期する）。拍に合わせたい動画はプログラム作曲も候補に出す
 7. **確認**：完成動画から数コマ抜き出して目で見る。音量（ebur128）、長さ、解像度も確認する
 8. **表紙画像**（`canvas-design` スキル）：リール・投稿の表紙を作る。先にデザインの考え方を `cover/philosophy.md` にまとめてから描く。動画と同じフォント・色を使う。プロフィール一覧で見える中央1080×1440に文字を収める（例：`projects/lalamarche/cover/make_cover.py`）
 9. **納品**：`deliverables/` に置き、SendUserFile で送る。変えた点と注意点を短く伝える

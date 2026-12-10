@@ -48,6 +48,9 @@ def main():
     ap.add_argument("--bgm-volume", type=float, default=-10.0, help="ナレーションがない部分のBGMの音量(dB, 0が最大)")
     ap.add_argument("--duck", type=float, default=7.0, help="ナレーション中にBGMを下げる量(dB)")
     ap.add_argument("--keep-bgm", help="作ったBGMのWAVを保存するパス")
+    ap.add_argument("--source", default="local", choices=["local", "elevenlabs"],
+                    help="local=プログラムで自動作曲（無料） / elevenlabs=ElevenLabs Music で生成（クレジットを使う）")
+    ap.add_argument("--prompt", help="--source elevenlabs のときの曲調の注文（省略時は --mood と同じ名前のひな形）")
     a = ap.parse_args()
 
     dur, has_audio = probe(a.input)
@@ -61,9 +64,17 @@ def main():
 
     with tempfile.TemporaryDirectory() as td:
         wav = a.keep_bgm or os.path.join(td, "bgm.wav")
-        mid, bpm, bars = bgm.compose(dur, a.mood, accents, a.seed)
-        bgm.render(mid, dur, wav)
-        print(f"BGM: mood={a.mood} bpm={bpm:.1f} bars={bars} seed={a.seed}")
+        if a.source == "elevenlabs":
+            import elevenlabs_music as el
+            prompt = a.prompt or el.PRESETS.get(a.mood)
+            if not prompt:
+                sys.exit(f"--prompt を指定してください（ひな形: {', '.join(sorted(el.PRESETS))}）")
+            el.generate(dur, prompt, wav, a.seed if a.seed != 1 else None)
+            print(f"BGM: ElevenLabs Music ({a.mood if not a.prompt else 'custom prompt'})")
+        else:
+            mid, bpm, bars = bgm.compose(dur, a.mood, accents, a.seed)
+            bgm.render(mid, dur, wav)
+            print(f"BGM: mood={a.mood} bpm={bpm:.1f} bars={bars} seed={a.seed}")
         g = a.bgm_volume
         if has_audio:
             # ナレーションの音量に反応してBGMを下げる（sidechaincompress）。下げ幅は --duck で調整
