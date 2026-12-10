@@ -4,7 +4,7 @@
   .venv/bin/python scripts/beat_align.py in.mp3 out.wav --bpm 126.3 --anchor 3.8 --duration 34.5
   --anchor: 小節の頭にしたい時刻（例：最初のチームが出る秒）。--analyze だけなら測定のみ
 """
-import argparse, subprocess, numpy as np, librosa
+import argparse, os, subprocess, numpy as np, librosa
 
 def analyze(path):
     y, sr = librosa.load(path, sr=22050, mono=True)
@@ -76,10 +76,25 @@ def main():
     pre = f"adelay={int(shift*1000)}:all=1," if shift > 0 else f"atrim=start={-shift},asetpts=PTS-STARTPTS,"
     af = f"atempo={ratio:.6f},{pre}apad=whole_dur={dur},atrim=0:{dur}"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.input, "-af", af, "-ar", "48000", "-ac", "2", a.output], check=True)
-    y2, sr2 = librosa.load(a.output, sr=22050)
-    sc2, bpm2, ph2 = comb_fit(y2, sr2, a.bpm - 1, a.bpm + 1, step=0.01, t0=1.0)
-    off = ((ph2 - a.anchor) / period - round((ph2 - a.anchor) / period)) * period
-    print(f"ALIGN_OK {a.output} -> {bpm2:.2f}bpm, grid offset {off*1000:+.0f}ms")
+    # 仕上げ：音の立ち上がりを拍のグリッドに折りたたみ、一番強い位置のずれを測って1回だけ補正する
+    def grid_offset(path):
+        y2, sr2 = librosa.load(path, sr=22050)
+        env = librosa.onset.onset_strength(y=y2, sr=sr2, hop_length=128); fps = sr2 / 128
+        t = np.arange(len(env)) / fps; m = t > a.anchor
+        hist, edges = np.histogram(((t[m] - a.anchor) / period) % 1.0, bins=60, weights=env[m])
+        hist = np.convolve(np.r_[hist[-2:], hist, hist[:2]], np.ones(5) / 5, "valid")
+        pk = (np.argmax(hist) + 0.5) / 60
+        return (pk if pk < 0.5 else pk - 1) * period
+    off = grid_offset(a.output)
+    if abs(off) > 0.012:
+        tmp = a.output + ".tmp.wav"; os.replace(a.output, tmp)
+        fix = f"adelay={int(-off*1000)}:all=1," if off < 0 else f"atrim=start={off},asetpts=PTS-STARTPTS,"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", f"{fix}apad=whole_dur={dur},atrim=0:{dur}",
+                        "-ar", "48000", "-ac", "2", a.output], check=True)
+        os.remove(tmp)
+        print(f"refine {-off*1000:+.0f}ms")
+        off = grid_offset(a.output)
+    print(f"ALIGN_OK {a.output} grid offset {off*1000:+.0f}ms")
 
 if __name__ == "__main__":
     main()
