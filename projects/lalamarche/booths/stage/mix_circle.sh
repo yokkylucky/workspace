@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")/../../../.."
 D=34.5
-for k in A C; do
+for k in ${ONLY:-A C}; do
   if [ $k = A ]; then SV=-3; else SV=-5; fi
   ffmpeg -v error -y -i out/lm/stage_raw.mp4 -i out/el/bed_$k.wav -i out/el/sfx_$k.wav -filter_complex \
    "[1:a]volume=-2dB,afade=t=out:st=$(python3 -c "print($D-1.8)"):d=1.8[bed];[2:a]volume=${SV}dB,asplit=2[sx][sc];\
