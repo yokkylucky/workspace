@@ -4,6 +4,7 @@ import {LalaMarche} from './lalamarche/LalaMarche';
 import timeline from './lalamarche/timeline.json';
 import {StageBooth, STAGE_TOTAL} from './lalamarche/StageBooth';
 import {KitchenCar, KC_TOTAL} from './lalamarche/KitchenCar';
+import {Gourmet, GM_TOTAL} from './lalamarche/Gourmet';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -15,5 +16,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="StageBooth" component={StageBooth} durationInFrames={STAGE_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="KitchenCarA" component={KitchenCar} defaultProps={{look: 'A' as const}} durationInFrames={KC_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="KitchenCarB" component={KitchenCar} defaultProps={{look: 'B' as const}} durationInFrames={KC_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="GourmetA" component={Gourmet} defaultProps={{look: 'A' as const}} durationInFrames={GM_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="GourmetB" component={Gourmet} defaultProps={{look: 'B' as const}} durationInFrames={GM_TOTAL} fps={30} width={1080} height={1920} />
   </>
 );
