@@ -10,7 +10,7 @@ const KREV = 27; // 切り替えにかける時間 0.9秒（ステージと同�
 export const TRUCKS = [
   {img: 'kc1.jpg', name: 'ふくらく', sub: '〜福味楽園〜', menu: '若ホル焼き など'},
   {img: 'kc2.jpg', name: 'GOONIES', sub: '', menu: 'ステーキ丼 など'},
-  {img: 'kc3.jpg', name: 'ティボニータ・コーヒー', sub: 'TIBONITA COFFEE', menu: 'コーヒー・クレープ など'},
+  {img: 'kc3.jpg', name: 'ティボニータ・コーヒー', sub: 'TIBONITA COFFEE', menu: 'コーヒー・ワッフル\nハワイアンジュース など'},
   {img: 'kc4.jpg', name: 'キッチンたみこや', sub: '', menu: '上庄里芋入りバブルワッフル など'},
   {img: 'kc5.jpg', name: 'CREZELE', sub: 'クレゼル', menu: 'バタークレープ など'},
   {img: 'kc6.jpg', name: 'りんごのおもい', sub: 'りんごあめのみせ', menu: 'りんごあめ など'},
