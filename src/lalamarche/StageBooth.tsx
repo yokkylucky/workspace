@@ -58,7 +58,7 @@ const Intro: React.FC = () => {
   const show = pop(f, BAR, 14);
   return (
     <AbsoluteFill>
-      <Photo src="stage/t06.jpg" dur={INTRO + REV} from={1.4} to={1.5} blur={5} dim={0.68} />
+      <Photo src="stage/t06.jpg" dur={INTRO + REV} from={1.45} to={1.45} blur={5} dim={0.68} />
       <Garland y={40} sag={170} />
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', top: -40}}>
         <div style={{fontFamily: SERIF_EN, fontSize: 36, letterSpacing: '0.4em', marginRight: '-0.4em', color: GOLD_LIGHT, textShadow}}>LALA MARCHE STAGE</div>
@@ -93,7 +93,7 @@ const TeamCard: React.FC<{i: number}> = ({i}) => {
   const txt = (d: number) => ({opacity: pop(f, d, 10), transform: `translateY(${(1 - pop(f, d, 10)) * 14}px)`});
   return (
     <AbsoluteFill>
-      <Photo src={'stage/' + t.img} dur={BAR + REV} from={1.5} to={1.58} blur={26} dim={0.5} />
+      <Photo src={'stage/' + t.img} dur={BAR + REV} from={1.54} to={1.54} blur={26} dim={0.5} />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(30,16,6,0.15), rgba(30,16,6,0.7) 80%)'}} />
       <AbsoluteFill style={{background: `radial-gradient(ellipse 75% 45% at 50% 42%, rgba(${BLOCK_TINT[block]},0.62), rgba(${BLOCK_TINT[block]},0.22) 55%, transparent 80%)`, mixBlendMode: 'screen'}} />
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', paddingTop: 250, paddingBottom: 380}}>
@@ -105,7 +105,7 @@ const TeamCard: React.FC<{i: number}> = ({i}) => {
           <div style={{overflow: 'hidden', width: 960, height: t.h}}>
             <Img src={staticFile('lalamarche/stage/' + t.img)} style={{
               display: 'block', width: '100%', height: '100%', objectFit: t.img === 't02.jpg' ? 'contain' : 'cover',
-              transform: `scale(${1.02 + 0.04 * (f / (BAR + REV))})`,
+              transform: 'scale(1.02)',
             }} />
           </div>
         </div>
@@ -127,7 +127,7 @@ const Lineup: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{background: BROWN}}>
-      <AbsoluteFill style={{transform: `scale(${1 + 0.05 * (f / (2 * BAR + REV))})`}}>
+      <AbsoluteFill>
         <Img src={staticFile('lalamarche/stage/lineup.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       </AbsoluteFill>
     </AbsoluteFill>
@@ -139,7 +139,7 @@ const EndCard: React.FC = () => {
   const fu = (d: number) => ({opacity: pop(f, d + 8, 12), transform: `translateY(${(1 - pop(f, d + 8, 12)) * 16}px)`});
   return (
     <AbsoluteFill>
-      <Photo src="c5_stage_v2.jpg" dur={STAGE_TOTAL - END} from={1.12} to={1.04} blur={6} dim={0.6} />
+      <Photo src="c5_stage_v2.jpg" dur={STAGE_TOTAL - END} from={1.08} to={1.08} blur={6} dim={0.6} />
       <Bokeh count={22} />
       <Garland y={40} sag={170} />
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', top: -60}}>
