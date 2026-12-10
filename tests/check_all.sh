@@ -14,7 +14,7 @@ run "HyperFrames"   bash -c 'cd hyperframes/demo && npx hyperframes render -o ..
 run "BGM自動作曲"    bash -c '.venv/bin/python scripts/bgm.py --duration 12 --mood christmas_elegant --accents 4,8 --out out/bgm_test.wav --midi out/bgm_test.mid | grep -q BGM_OK && .venv/bin/python tests/bgm_theory_check.py out/bgm_test.mid 62'
 run "表紙画像(canvas-design)" bash -c '.venv/bin/python projects/lalamarche/cover/make_cover.py | grep -q COVER_OK'
 run "Impeccable"    bash -c 'npx impeccable detect tests/fixtures/sloppy.html 2>&1 | grep -q "anti-patterns found"'
-run "Agent Skills (Remotion, HyperFrames, Impeccable)" bash -c 'for s in remotion-best-practices hyperframes impeccable canvas-design marketing-psychology; do test -f .claude/skills/$s/SKILL.md || exit 1; done'
+run "Agent Skills (Remotion, HyperFrames, Impeccable)" bash -c 'for s in remotion-best-practices hyperframes hyperframes-cli hyperframes-registry media-use remotion-to-hyperframes reverse-any-video slideshow style-sampling figma impeccable canvas-design marketing-psychology; do test -f .claude/skills/$s/SKILL.md || exit 1; done'
 run "Chrome DevTools MCP" bash -c 'timeout 120 .venv/bin/python tests/chrome_devtools_mcp_test.py | grep -q "screenshot saved"'
 if (echo > /dev/tcp/127.0.0.1/9876) 2>/dev/null; then
   run "Blender MCP" bash -c 'timeout 120 .venv/bin/python tests/blender_mcp_test.py | grep -q "MCP_Torus"'
