@@ -31,7 +31,7 @@ const pop = (f: number, d = 0, len = 8) =>
   interpolate(f - d, [0, len], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
 
 // 場面の切り替え：画面の真ん中から円が広がって、次の場面に変わる（縁に細い金色の光の輪）
-export const REV = 18; // 広がりきるまで 0.6秒
+export const REV = 27; // 広がりきるまで 0.9秒
 const R_MAX = Math.hypot(540, 960) + 40;
 const CircleReveal: React.FC<{children: React.ReactNode}> = ({children}) => {
   const f = useCurrentFrame();
