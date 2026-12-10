@@ -1,0 +1,92 @@
+{
+ "model_id": "music_v1",
+ "composition_plan": {
+  "positive_global_styles": [
+   "sparkling cinematic pop",
+   "elegant and uplifting",
+   "Christmas wonder",
+   "126 BPM with a half-time feel",
+   "D major",
+   "piano",
+   "lush strings",
+   "glockenspiel",
+   "harp",
+   "light pop drums",
+   "instrumental"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "EDM drops",
+   "heavy bass",
+   "aggressive",
+   "lo-fi",
+   "sad"
+  ],
+  "sections": [
+   {
+    "section_name": "Intro",
+    "positive_local_styles": [
+     "soft piano and celesta",
+     "gentle swell",
+     "anticipation"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 3800,
+    "lines": []
+   },
+   {
+    "section_name": "Showcase A",
+    "positive_local_styles": [
+     "strings join",
+     "light pop drums",
+     "sparkling glockenspiel"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 7600,
+    "lines": []
+   },
+   {
+    "section_name": "Showcase B",
+    "positive_local_styles": [
+     "fuller strings",
+     "warmer harmony",
+     "more momentum"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 7600,
+    "lines": []
+   },
+   {
+    "section_name": "Showcase C",
+    "positive_local_styles": [
+     "full orchestral pop",
+     "soaring strings",
+     "shimmering bells"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 7600,
+    "lines": []
+   },
+   {
+    "section_name": "Grand finale",
+    "positive_local_styles": [
+     "grand uplifting climax",
+     "big string swell"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 3800,
+    "lines": []
+   },
+   {
+    "section_name": "Outro",
+    "positive_local_styles": [
+     "gentle elegant ending",
+     "final shimmering chord"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 4100,
+    "lines": []
+   }
+  ]
+ }
+}

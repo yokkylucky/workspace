@@ -1,0 +1,93 @@
+{
+ "model_id": "music_v1",
+ "composition_plan": {
+  "positive_global_styles": [
+   "stylish Japanese city pop",
+   "disco funk groove",
+   "126 BPM",
+   "D major",
+   "slap bass",
+   "funky guitar cutting",
+   "electric piano",
+   "handclaps",
+   "bright brass hits",
+   "festive but cool",
+   "instrumental"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "EDM",
+   "dubstep",
+   "orchestral",
+   "sad",
+   "lo-fi"
+  ],
+  "sections": [
+   {
+    "section_name": "Intro",
+    "positive_local_styles": [
+     "filtered groove building",
+     "electric piano chords",
+     "anticipation"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 3800,
+    "lines": []
+   },
+   {
+    "section_name": "Showcase A",
+    "positive_local_styles": [
+     "four-on-the-floor disco beat",
+     "slap bass",
+     "guitar cutting",
+     "handclaps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 7600,
+    "lines": []
+   },
+   {
+    "section_name": "Showcase B",
+    "positive_local_styles": [
+     "add bright brass stabs",
+     "more percussion",
+     "higher energy"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 7600,
+    "lines": []
+   },
+   {
+    "section_name": "Showcase C",
+    "positive_local_styles": [
+     "full band",
+     "strings disco lines",
+     "maximum groove"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 7600,
+    "lines": []
+   },
+   {
+    "section_name": "Grand finale",
+    "positive_local_styles": [
+     "big brass climax",
+     "cymbal swell"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 3800,
+    "lines": []
+   },
+   {
+    "section_name": "Outro",
+    "positive_local_styles": [
+     "cool ending",
+     "final brass hit"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 4100,
+    "lines": []
+   }
+  ]
+ }
+}
