@@ -8,14 +8,14 @@ import {
 // BGM（stage_festive, 126.3bpm）の1小節 = 1.9秒 = 57フレーム。切り替えはすべて小節の頭に合わせる
 export const BAR = 57;
 const INTRO = 2 * BAR;
-// 出演時間は「12/13 ララマルシェ ステージブース進行表」に合わせる
+// 出演時間は進行表に合わせる。ただし ADVANSTAR / STUDIO REBEL は進行表で名前が入れ替わっていたため、各チームの告知投稿の時間・内容に合わせる
 export const TEAMS = [
   {img: 't01.jpg', h: 520, sub: '', name: '福井中高ダンス部', time: '11:00 – 11:10', genre: 'ダンス'},
   {img: 't02.jpg', h: 450, sub: "girl's hiphop class", name: 'vivi', time: '11:10 – 11:16', genre: 'キッズダンス'},
   {img: 't03.jpg', h: 726, sub: 'milky pop / K☆five / Push color / RIP star', name: 'Legend of You', time: '11:16 – 11:40', genre: 'キッズダンス'},
   {img: 't04.jpg', h: 520, sub: 'Dance Studio', name: 'HighHopes', time: '11:40 – 12:10', genre: 'キッズダンス'},
-  {img: 't05.jpg', h: 552, sub: '', name: 'STUDIO REBEL', time: '12:15 – 12:30', genre: 'ダンス'},
-  {img: 't06.jpg', h: 500, sub: '', name: 'ADVANSTAR', time: '12:35 – 13:05', genre: 'ダンス'},
+  {img: 't06.jpg', h: 500, sub: '', name: 'ADVANSTAR', time: '12:15 – 12:45', genre: 'ブレイキン & ワック'},
+  {img: 't05.jpg', h: 552, sub: '', name: 'STUDIO REBEL', time: '12:50 – 13:05', genre: 'ダンス'},
   {img: 't07.jpg', h: 520, sub: 'cheer dance team', name: 'shiny kids', time: '13:05 – 13:20', genre: 'チアダンス'},
   {img: 't08.jpg', h: 500, sub: '', name: '棗OBAN太鼓', time: '13:20 – 13:40', genre: '和太鼓'},
   {img: 't09.jpg', h: 480, sub: '和太鼓塾', name: '天馬', time: '13:45 – 14:05', genre: '和太鼓'},
