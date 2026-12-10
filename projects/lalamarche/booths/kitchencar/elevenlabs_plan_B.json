@@ -1,0 +1,79 @@
+{
+ "model_id": "music_v1",
+ "composition_plan": {
+  "positive_global_styles": [
+   "Christmas jazz bistro",
+   "light swing",
+   "96 BPM",
+   "D major",
+   "upright bass walking line",
+   "brushed drums",
+   "jazz piano",
+   "muted trumpet",
+   "stylish and warm",
+   "evening dinner atmosphere",
+   "instrumental"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "EDM",
+   "rock",
+   "orchestral bombast",
+   "sad",
+   "lo-fi hiss"
+  ],
+  "sections": [
+   {
+    "section_name": "Intro",
+    "positive_local_styles": [
+     "solo jazz piano intro with gentle brushes",
+     "anticipation"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 5000,
+    "lines": []
+   },
+   {
+    "section_name": "Tour part 1",
+    "positive_local_styles": [
+     "walking bass and brushed swing groove",
+     "piano comping",
+     "muted trumpet melody"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 10000,
+    "lines": []
+   },
+   {
+    "section_name": "Tour part 2",
+    "positive_local_styles": [
+     "trumpet and piano trade phrases",
+     "a little more lively"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 7500,
+    "lines": []
+   },
+   {
+    "section_name": "Line-up finale",
+    "positive_local_styles": [
+     "full band shout chorus",
+     "warm climax"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 5000,
+    "lines": []
+   },
+   {
+    "section_name": "Outro",
+    "positive_local_styles": [
+     "relaxed jazzy ending",
+     "final piano chord"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 4700,
+    "lines": []
+   }
+  ]
+ }
+}

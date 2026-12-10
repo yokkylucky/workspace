@@ -1,0 +1,83 @@
+{
+ "model_id": "music_v1",
+ "composition_plan": {
+  "positive_global_styles": [
+   "warm acoustic Christmas cafe pop",
+   "winter street food stalls",
+   "cosy and cheerful",
+   "96 BPM",
+   "D major",
+   "ukulele",
+   "acoustic guitar strumming",
+   "glockenspiel",
+   "light handclaps",
+   "sleigh bells",
+   "upright bass",
+   "family-friendly",
+   "instrumental"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "EDM",
+   "heavy drums",
+   "orchestral bombast",
+   "sad",
+   "lo-fi hiss"
+  ],
+  "sections": [
+   {
+    "section_name": "Intro",
+    "positive_local_styles": [
+     "soft ukulele and glockenspiel intro",
+     "gentle anticipation"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 5000,
+    "lines": []
+   },
+   {
+    "section_name": "Tour part 1",
+    "positive_local_styles": [
+     "acoustic guitar and ukulele groove",
+     "light handclaps",
+     "walking along cosy food stalls"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 10000,
+    "lines": []
+   },
+   {
+    "section_name": "Tour part 2",
+    "positive_local_styles": [
+     "sleigh bells join",
+     "warmer and fuller",
+     "happy"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 7500,
+    "lines": []
+   },
+   {
+    "section_name": "Line-up finale",
+    "positive_local_styles": [
+     "brightest moment",
+     "all instruments together",
+     "cheerful climax"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 5000,
+    "lines": []
+   },
+   {
+    "section_name": "Outro",
+    "positive_local_styles": [
+     "gentle warm ending",
+     "final ukulele strum and bell"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 4700,
+    "lines": []
+   }
+  ]
+ }
+}
