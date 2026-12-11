@@ -8,18 +8,18 @@ const INTRO = 2 * KBAR;
 const KREV = 27; // 切り替えにかける時間 0.9秒（ステージと同じ）
 // 並び・名前は「グルメブース 出店店舗のご紹介」の番号順。説明は各店の投稿から
 export const TRUCKS = [
-  {img: 'gm01.jpg', name: 'fushigi_na? fico', sub: 'フシギーナ フィーコ', menu: 'ちょっと不思議な青果店'},
-  {img: 'gm02.jpg', name: 'ふくいなり', sub: 'いなり寿司専門店', menu: '創作いなり寿司'},
+  {img: 'gm01.jpg', name: 'fico', sub: '', menu: 'ちょっと不思議な青果店'},
+  {img: 'gm02.jpg', name: 'ふくいなり', sub: '', menu: '創作いなり寿司'},
   {img: 'gm03.jpg', name: 'Teto', sub: '', menu: 'もちもちベーグル・ハード系パン'},
   {img: 'gm04.jpg', name: '自家焙煎coffee日和', sub: '', menu: 'スペシャルティコーヒー'},
-  {img: 'gm05.jpg', name: 'Berceau', sub: 'café coup d\'œil de chat', menu: '焼き菓子・やさしいスイーツ'},
+  {img: 'gm05.jpg', name: 'Berceau', sub: '', menu: '焼き菓子・やさしいスイーツ'},
   {img: 'gm06.jpg', name: '小さな菓子工房 えふ', sub: '', menu: 'くまモチーフの焼き菓子'},
-  {img: 'gm07.jpg', name: 'atelier 104', sub: 'アトリエ イチマルヨン', menu: 'バスクチーズケーキ など'},
+  {img: 'gm07.jpg', name: 'atelier 104', sub: '', menu: 'バスクチーズケーキ など'},
   {img: 'gm08.jpg', name: '鯖江シホン', sub: '', menu: 'シフォンケーキ各種'},
-  {img: 'gm09.jpg', name: '菓子屋セメル', sub: 'Pâtisserie Semer', menu: 'ガトー・オ・シトロン・焼菓子'},
+  {img: 'gm09.jpg', name: '菓子屋セメル', sub: '', menu: 'ガトー・オ・シトロン・焼菓子'},
   {img: 'gm10.jpg', name: 'Mr.コシヒカリ', sub: '', menu: 'お弁当・おにぎり'},
   {img: 'gm11.jpg', name: 'アサイー工房福井店', sub: '', menu: 'ドバイチョコ・トゥンカロン'},
-  {img: 'gm12.jpg', name: 'MARE', sub: 'CAFÉ & BAKERY', menu: '焼きたてパン'},
+  {img: 'gm12.jpg', name: 'MARE', sub: '', menu: '焼きたてパン'},
 ];
 const LINEUP = INTRO + TRUCKS.length * KBAR;
 const END = LINEUP + 2 * KBAR;

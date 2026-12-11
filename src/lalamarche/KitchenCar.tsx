@@ -8,12 +8,12 @@ const INTRO = 2 * KBAR;
 const KREV = 27; // 切り替えにかける時間 0.9秒（ステージと同じ）
 // 並び・名前・メニューは「キッチンカーブース」全店まとめ画像に合わせる
 export const TRUCKS = [
-  {img: 'kc1.jpg', name: 'ふくらく', sub: '〜福味楽園〜', menu: '若ホル焼き など'},
+  {img: 'kc1.jpg', name: 'ふくらく〜福味楽園〜', sub: '', menu: '若ホル焼き など'},
   {img: 'kc2.jpg', name: 'GOONIES', sub: '', menu: 'ステーキ丼 など'},
-  {img: 'kc3.jpg', name: 'ティボニータ・コーヒー', sub: 'TIBONITA COFFEE', menu: 'コーヒー・ワッフル\nハワイアンジュース など'},
+  {img: 'kc3.jpg', name: 'ティボニータ・コーヒー', sub: '', menu: 'コーヒー・ワッフル\nハワイアンジュース など'},
   {img: 'kc4.jpg', name: 'キッチンたみこや', sub: '', menu: '上庄里芋入りバブルワッフル など'},
-  {img: 'kc5.jpg', name: 'CREZELE', sub: 'クレゼル', menu: 'バタークレープ など'},
-  {img: 'kc6.jpg', name: 'りんごのおもい', sub: 'りんごあめのみせ', menu: 'りんごあめ など'},
+  {img: 'kc5.jpg', name: 'CREZELE', sub: '', menu: 'バタークレープ など'},
+  {img: 'kc6.jpg', name: 'りんごのおもい', sub: '', menu: 'りんごあめ など'},
   {img: 'kc7.jpg', name: "K&K FOOD'S", sub: '', menu: '富士宮やきそば・チーズハットグ\nロングポテト など'},
 ];
 const LINEUP = INTRO + TRUCKS.length * KBAR;
