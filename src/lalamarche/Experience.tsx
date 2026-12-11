@@ -236,7 +236,7 @@ const LineupImage: React.FC<{part: 1 | 2}> = ({part}) => {
   );
 };
 // 全店まとめ画像を受け取ったら true にする
-export const LINEUP_READY: Record<1 | 2, boolean> = {1: false, 2: false};
+export const LINEUP_READY: Record<1 | 2, boolean> = {1: true, 2: true};
 
 const Lineup: React.FC<{part: 1 | 2; look: Look}> = ({part, look}) => {
   const f = useCurrentFrame();
