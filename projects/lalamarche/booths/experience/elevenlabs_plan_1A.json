@@ -1,0 +1,78 @@
+{
+ "model_id": "music_v1",
+ "composition_plan": {
+  "positive_global_styles": [
+   "elegant Christmas chapel music",
+   "120 BPM",
+   "4/4",
+   "E major",
+   "concert harp arpeggios",
+   "warm string quartet",
+   "soft celesta sparkle",
+   "graceful and luminous",
+   "wedding chapel atmosphere",
+   "instrumental"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "EDM",
+   "rock",
+   "drums kit",
+   "heavy percussion",
+   "sad",
+   "lo-fi hiss"
+  ],
+  "sections": [
+   {
+    "section_name": "Intro",
+    "positive_local_styles": [
+     "solo harp glissando and gentle arpeggios",
+     "soft light entering a chapel"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 4000,
+    "lines": []
+   },
+   {
+    "section_name": "Tour part 1",
+    "positive_local_styles": [
+     "harp arpeggios with warm strings melody",
+     "steady gentle pulse"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 10000,
+    "lines": []
+   },
+   {
+    "section_name": "Tour part 2",
+    "positive_local_styles": [
+     "strings swell a little",
+     "celesta joins the melody"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 8000,
+    "lines": []
+   },
+   {
+    "section_name": "Line-up finale",
+    "positive_local_styles": [
+     "full strings and harp in a radiant climax",
+     "bell-like shimmer"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 4000,
+    "lines": []
+   },
+   {
+    "section_name": "Outro",
+    "positive_local_styles": [
+     "calm graceful ending",
+     "final harp chord"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 4200,
+    "lines": []
+   }
+  ]
+ }
+}

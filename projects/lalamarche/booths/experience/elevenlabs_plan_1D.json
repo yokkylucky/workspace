@@ -1,0 +1,79 @@
+{
+ "model_id": "music_v1",
+ "composition_plan": {
+  "positive_global_styles": [
+   "elegant Christmas waltz",
+   "90 BPM",
+   "3/4 time",
+   "F major",
+   "concert harp",
+   "piano",
+   "light pizzicato strings",
+   "sleigh bells softly",
+   "charming and romantic",
+   "like opening an invitation letter",
+   "instrumental"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "EDM",
+   "rock",
+   "drums kit",
+   "heavy percussion",
+   "sad",
+   "lo-fi hiss"
+  ],
+  "sections": [
+   {
+    "section_name": "Intro",
+    "positive_local_styles": [
+     "solo piano and harp waltz intro",
+     "anticipation"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 4000,
+    "lines": []
+   },
+   {
+    "section_name": "Tour part 1",
+    "positive_local_styles": [
+     "lilting waltz with piano melody and harp accompaniment",
+     "pizzicato strings on beats two and three"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 10000,
+    "lines": []
+   },
+   {
+    "section_name": "Tour part 2",
+    "positive_local_styles": [
+     "violin joins the melody",
+     "a little more lively"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 8000,
+    "lines": []
+   },
+   {
+    "section_name": "Line-up finale",
+    "positive_local_styles": [
+     "full waltz with strings, harp glissando",
+     "joyful climax"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 4000,
+    "lines": []
+   },
+   {
+    "section_name": "Outro",
+    "positive_local_styles": [
+     "gentle ritardando ending",
+     "final piano and harp chord"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 4200,
+    "lines": []
+   }
+  ]
+ }
+}
