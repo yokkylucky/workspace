@@ -11,7 +11,7 @@ const INTRO = 2 * BAR;
 // 順番・出演時間・内容（ジャンル）はすべて「12/13 ララマルシェ ステージブース進行表」に合わせる
 export const TEAMS = [
   {img: 't01.jpg', h: 520, sub: '', name: '福井中高ダンス部', time: '11:00 – 11:10', genre: 'ダンス'},
-  {img: 't02.jpg', h: 450, sub: "girl's hiphop class", name: 'vivi', time: '11:10 – 11:16', genre: 'キッズダンス'},
+  {img: 't02.jpg', h: 720, sub: "girl's hiphop class", name: 'vivi', time: '11:10 – 11:16', genre: 'キッズダンス'},
   {img: 't03.jpg', h: 726, sub: 'milky pop / K☆five / Push color / RIP star', name: 'Legend of You', time: '11:16 – 11:40', genre: 'キッズダンス'},
   {img: 't04.jpg', h: 520, sub: 'Dance Studio', name: 'HighHopes', time: '11:40 – 12:10', genre: 'キッズダンス'},
   {img: 't05.jpg', h: 552, sub: '', name: 'STUDIO REBEL', time: '12:15 – 12:30', genre: 'ブレイキン'},

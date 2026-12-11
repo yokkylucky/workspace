@@ -33,11 +33,11 @@ export const PARTS: Record<1 | 2, {title: string; shops: Shop[]; lineup: string}
       {img: 'ex2_01.jpg', name: 'jiji oldress', desc: 'ヴィンテージの花嫁アクセサリー'},
       {img: 'ex2_02.jpg', name: 'studio mars', desc: '越前和紙のアクセサリー'},
       {img: 'ex2_03.jpg', name: 'Momicho', desc: '福井の素材のアクセサリー'},
-      {img: 'ex2_04.jpg', name: 'atelier-Bliss.', sub: 'アトリエ ブリス', desc: 'アクセサリー・インクアート雑貨'},
+      {img: 'ex2_04.jpg', name: 'atelier-Bliss.', desc: 'アクセサリー・インクアート雑貨'},
       {img: 'ex2_05.jpg', name: 'M&E-', desc: '手刺繍とフリルのスマホストラップ'},
-      {img: 'ex2_06.jpg', name: 'Amulu', sub: 'アミュル', desc: 'ドレス生地の雑貨'},
+      {img: 'ex2_06.jpg', name: 'Amulu', desc: 'ドレス生地の雑貨'},
       {img: 'ex2_07.jpg', name: 'Nomad World', desc: '鹿革・天然石のハンドメイド'},
-      {img: 'ex2_08.jpg', name: '花と、ひかり', sub: 'Handmade Candle', desc: 'ハンドメイドキャンドル'},
+      {img: 'ex2_08.jpg', name: '花と、ひかり', desc: 'ハンドメイドキャンドル'},
     ],
   },
 };
@@ -126,7 +126,6 @@ const Intro: React.FC<{look: Look; part: 1 | 2}> = ({look, part}) => {
       <div style={{height: 18}} />
       <Ornament color={t.gold} w={420} />
       <div style={{height: 34}} />
-      <div style={{fontFamily: MINCHO, fontWeight: 700, fontSize: 98, letterSpacing: '0.06em', color: t.ink}}>チャペル</div>
       <div style={{fontFamily: MINCHO, fontWeight: 700, fontSize: 98, letterSpacing: '0.06em', color: t.ink}}>体験ブース</div>
       <div style={{height: 26}} />
       <div style={{fontFamily: MINCHO, fontWeight: 700, fontSize: 40, letterSpacing: '0.12em', color: t.soft}}>{PARTS[part].title}</div>
