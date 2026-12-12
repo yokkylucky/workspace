@@ -12,8 +12,8 @@
 11:10 vivi（キッズダンス）
 11:16 Legend of You（キッズダンス）
 11:40 HighHopes（キッズダンス）
-12:15 STUDIO REBEL（ブレイキン）
-12:35 ADVANSTAR（ダンス）
+12:15 ADVANSTAR（ダンス）
+12:50 STUDIO REBEL（ブレイキン）
 13:05 shiny kids（チアダンス）
 13:20 棗OBAN太鼓（和太鼓）
 13:45 和太鼓塾 天馬（和太鼓）
